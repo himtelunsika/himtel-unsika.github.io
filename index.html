@@ -46,21 +46,6 @@
       overflow-x: hidden;
     }
 
-    /* ── Circuit SVG background ── */
-    .circuit-bg {
-      position: relative;
-    }
-    .circuit-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M10 10 h20 v20 h20 M70 10 h20 v40 M10 70 v20 h40 M90 70 h20 v20 h-20 M50 50 h20 M50 30 v40' stroke='%2300b4d815' fill='none' stroke-width='1.2' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='10' r='2.5' fill='%2300b4d820'/%3E%3Ccircle cx='110' cy='110' r='2.5' fill='%2300b4d820'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23f4a22820'/%3E%3Ccircle cx='90' cy='10' r='2' fill='%2300b4d815'/%3E%3Ccircle cx='10' cy='90' r='2' fill='%2300b4d815'/%3E%3C/svg%3E");
-      background-size: 120px 120px;
-      opacity: 1;
-      pointer-events: none;
-      z-index: 0;
-    }
-
     /* ── Glassmorphism ── */
     .glass {
       background: rgba(255,255,255,0.05);
@@ -101,6 +86,98 @@
     }
     .nav-link:hover { color: #00b4d8; }
     .nav-link:hover::after { left: 0; right: 0; }
+
+    /* ── Event Dropdown ── */
+    .event-dropdown {
+      position: relative;
+    }
+    .event-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #00b4d8, #0096c7);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 1.25rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0,180,216,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: box-shadow 0.3s, transform 0.2s;
+      text-decoration: none;
+      user-select: none;
+    }
+    .event-dropdown-btn:hover {
+      box-shadow: 0 0 40px rgba(0,180,216,0.7), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .event-dropdown-btn .chevron {
+      transition: transform 0.3s;
+    }
+    .event-dropdown:hover .chevron {
+      transform: rotate(180deg);
+    }
+    .event-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 220px;
+      background: rgba(8,22,48,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0,180,216,0.2);
+      border-radius: 12px;
+      padding: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+      z-index: 100;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,180,216,0.1);
+    }
+    .event-dropdown:hover .event-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .event-dropdown-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .event-dropdown-menu a:hover {
+      background: rgba(0,180,216,0.12);
+      color: #00b4d8;
+    }
+    .event-dropdown-menu a .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00b4d8;
+      flex-shrink: 0;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .event-dropdown-menu a:hover .dot { opacity: 1; }
+
+    /* Mobile event accordion */
+    .mobile-event-toggle { cursor: pointer; }
+    .mobile-event-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .mobile-event-list.open { max-height: 300px; }
 
     /* ── Neon glow buttons ── */
     .btn-primary {
@@ -159,23 +236,6 @@
     .orb-2 { width: 400px; height: 400px; background: rgba(244,162,40,0.12); top: 80px; right: -100px; }
     .orb-3 { width: 300px; height: 300px; background: rgba(0,180,216,0.10); bottom: -60px; left: 50%; transform: translateX(-50%); }
 
-    /* ── Animated scan line ── */
-    @keyframes scan {
-      0%   { transform: translateY(-100%); opacity: 0; }
-      10%  { opacity: 0.15; }
-      90%  { opacity: 0.08; }
-      100% { transform: translateY(800%); opacity: 0; }
-    }
-    .scan-line {
-      position: absolute;
-      left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(0,180,216,0.6), transparent);
-      animation: scan 6s linear infinite;
-      pointer-events: none;
-      z-index: 1;
-    }
-
     /* ── Card hover ── */
     .division-card {
       transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
@@ -210,9 +270,7 @@
     }
 
     /* ── Stat counter ── */
-    .stat-item {
-      text-align: center;
-    }
+    .stat-item { text-align: center; }
 
     /* ── Mobile menu ── */
     #mobile-menu { transition: max-height 0.4s ease, opacity 0.3s; }
@@ -238,28 +296,25 @@
       animation: pulse-ring 2s ease-out infinite;
     }
 
-    /* ── Gold accent ── */
-    .text-gold { color: #f4a228; }
-    .text-electric { color: #00b4d8; }
+    /* ── Gold / Electric text helpers ── */
+    .text-gold    { color: #f4a228; }
+    .text-electric{ color: #00b4d8; }
   </style>
 </head>
 
-<body class="circuit-bg">
+<body>
 
 <!-- ════════════════════════════════ NAVBAR ════════════════════════════════ -->
 <nav id="navbar" class="fixed top-0 inset-x-0 z-50 py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
     <!-- Logo -->
     <a href="#home" class="flex items-center gap-3">
       <div class="relative w-15 h-15 flex items-center justify-center">
         <div class="pulse-ring w-10 h-10"></div>
-        <div class="p bg-white/15 rounded-full shadow-md border border-white/10">
-  <img 
-    src="logo-himtel.png" 
-    alt="Logo HIMTEL UNSIKA" 
-    class="w-10 h-10 rounded-full object-cover"
-  />
-</div>
+        <div class="bg-white/15 rounded-full shadow-md border border-white/10">
+          <img src="logo-himtel.png" alt="Logo HIMTEL UNSIKA" class="w-10 h-10 rounded-full object-cover"/>
+        </div>
       </div>
       <div>
         <span class="font-display text-white text-lg font-bold tracking-widest">HIMTEL</span>
@@ -276,11 +331,22 @@
       <a href="#kontak" class="nav-link">Kontak</a>
     </div>
 
-    <!-- CTA -->
-    <a href="#kontak" class="hidden md:inline-flex btn-primary text-sm py-2.5 px-5">
-      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-      Bergabung
-    </a>
+    <!-- Event Dropdown (Desktop) -->
+    <div class="hidden md:block event-dropdown">
+      <button class="event-dropdown-btn">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Event
+        <svg class="chevron w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="event-dropdown-menu">
+        <a href="event1.html"><span class="dot"></span>ELTECH EXPO 2025</a>
+        <a href="event2.html"><span class="dot"></span>VOLT COMPETITION</a>
+        <a href="event3.html"><span class="dot"></span>TECHNO SEMINAR</a>
+        <a href="event4.html"><span class="dot"></span>ELECTRAFUN</a>
+        <a href="event5.html"><span class="dot"></span>BAKTI TEKNOLOGI</a>
+        <a href="event6.html"><span class="dot"></span>STUDI EKSKURSI</a>
+      </div>
+    </div>
 
     <!-- Hamburger -->
     <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
@@ -298,7 +364,24 @@
       <a href="#divisi" class="nav-link text-sm py-2">Divisi</a>
       <a href="#proker" class="nav-link text-sm py-2">Proker</a>
       <a href="#kontak" class="nav-link text-sm py-2">Kontak</a>
-      <a href="#kontak" class="btn-primary text-sm mt-1 justify-center">Bergabung</a>
+
+      <!-- Mobile Event Accordion -->
+      <div>
+        <div class="mobile-event-toggle flex items-center justify-between py-2 border-t border-white/10" onclick="toggleMobileEvent()">
+          <span class="font-body text-sm font-semibold text-electric">Event</span>
+          <svg id="mobile-chevron" class="w-4 h-4 text-electric transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="mobile-event-list" id="mobile-event-list">
+          <div class="flex flex-col gap-1 pb-2">
+            <a href="event1.html" class="font-body text-sm text-slate-400 py-1.5 px-2 rounded-lg hover:bg-electric/10 hover:text-electric transition-colors">→ ELTECH EXPO 2025</a>
+            <a href="event2.html" class="font-body text-sm text-slate-400 py-1.5 px-2 rounded-lg hover:bg-electric/10 hover:text-electric transition-colors">→ VOLT COMPETITION</a>
+            <a href="event3.html" class="font-body text-sm text-slate-400 py-1.5 px-2 rounded-lg hover:bg-electric/10 hover:text-electric transition-colors">→ TECHNO SEMINAR</a>
+            <a href="event4.html" class="font-body text-sm text-slate-400 py-1.5 px-2 rounded-lg hover:bg-electric/10 hover:text-electric transition-colors">→ ELECTRAFUN</a>
+            <a href="event5.html" class="font-body text-sm text-slate-400 py-1.5 px-2 rounded-lg hover:bg-electric/10 hover:text-electric transition-colors">→ BAKTI TEKNOLOGI</a>
+            <a href="event6.html" class="font-body text-sm text-slate-400 py-1.5 px-2 rounded-lg hover:bg-electric/10 hover:text-electric transition-colors">→ STUDI EKSKURSI</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
@@ -306,7 +389,6 @@
 
 <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
 <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
-  <div class="scan-line"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
@@ -315,7 +397,7 @@
     <!-- Left -->
     <div>
       <div data-aos="fade-up" data-aos-delay="0"
-          class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-6">
+           class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-6">
         <span class="w-2 h-2 rounded-full bg-electric animate-pulse"></span>
         <span class="text-xs font-body text-electric tracking-widest uppercase">Himpunan Mahasiswa Aktif</span>
       </div>
@@ -329,8 +411,8 @@
       </h1>
 
       <p data-aos="fade-up" data-aos-delay="200"
-        class="font-body text-slate-400 text-lg leading-relaxed max-w-lg mb-8">
-        Wadah pengembangan diri mahasiswa Teknik Elektro yang inovatif, adaptif, dan berorientasi pada kemajuan teknologi bangsa.
+         class="font-body text-slate-400 text-lg leading-relaxed max-w-lg mb-8">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.
       </p>
 
       <div data-aos="fade-up" data-aos-delay="300" class="flex flex-wrap gap-4">
@@ -346,7 +428,7 @@
 
       <!-- Stats row -->
       <div data-aos="fade-up" data-aos-delay="400"
-          class="mt-12 grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
+           class="mt-12 grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
         <div class="stat-item">
           <p class="font-display text-3xl font-bold text-electric">350+</p>
           <p class="font-body text-xs text-slate-400 mt-1">Anggota Aktif</p>
@@ -372,20 +454,10 @@
 
         <!-- Center icon -->
         <div class="absolute inset-0 flex items-center justify-center">
-  <div class="relative">
-    <div class="absolute inset-0 w-36 h-36 rounded-full bg-blue-400/20 blur-2xl"></div>
-    
-    <div class="float-icon relative glass w-36 h-36 rounded-2xl flex items-center justify-center" style="border:1px solid rgba(0,180,216,0.3)">
-      
-      <img 
-        src="logo-himtel.png" 
-        alt="Logo HIMTEL" 
-        class="w-24 h-24 object-contain drop-shadow-[0_0_15px_rgba(0,180,216,0.5)]"
-      />
-      
-    </div>
-  </div>
-</div>
+          <div class="relative">
+            <div class="absolute inset-0 w-36 h-36 rounded-full bg-blue-400/20 blur-2xl"></div>
+            <div class="float-icon relative glass w-36 h-36 rounded-2xl flex items-center justify-center" style="border:1px solid rgba(0,180,216,0.3)">
+              <img src="logo-himtel.png" alt="Logo HIMTEL" class="w-24 h-24 object-contain drop-shadow-[0_0_15px_rgba(0,180,216,0.5)]"/>
             </div>
           </div>
         </div>
@@ -421,10 +493,10 @@
       <!-- Text -->
       <div data-aos="fade-right">
         <p class="font-body text-slate-400 leading-relaxed mb-6">
-          <span class="text-electric font-semibold">Himpunan Teknik Elektro (HIMTEL)</span> adalah organisasi kemahasiswaan yang menaungi seluruh mahasiswa Program Studi Teknik Elektro. Didirikan dengan semangat <em class="text-gold">Electrify the Future</em>, HIMTEL berkomitmen mencetak generasi insinyur yang unggul, berkarakter, dan berdaya saing global.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
         </p>
         <p class="font-body text-slate-400 leading-relaxed mb-8">
-          Dengan berbagai program kerja inovatif, HIMTEL menjadi jembatan antara dunia akademik dan industri, mendorong setiap anggota untuk terus berinovasi dan berkontribusi nyata bagi masyarakat.
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
         </p>
 
         <div class="space-y-4">
@@ -434,7 +506,7 @@
             </div>
             <div>
               <h4 class="font-body font-semibold text-white text-sm">Visi</h4>
-              <p class="font-body text-slate-400 text-sm mt-1">Menjadi himpunan mahasiswa teknik elektro yang unggul, inovatif, dan berkarakter dalam menunjang kemajuan teknologi bangsa.</p>
+              <p class="font-body text-slate-400 text-sm mt-1">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
             </div>
           </div>
           <div class="flex items-start gap-4 glass rounded-xl p-4">
@@ -443,7 +515,7 @@
             </div>
             <div>
               <h4 class="font-body font-semibold text-white text-sm">Misi</h4>
-              <p class="font-body text-slate-400 text-sm mt-1">Mengembangkan potensi anggota melalui kegiatan akademik, riset, pengabdian masyarakat, dan kolaborasi industri yang berkelanjutan.</p>
+              <p class="font-body text-slate-400 text-sm mt-1">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
             </div>
           </div>
         </div>
@@ -451,21 +523,20 @@
 
       <!-- Visual grid -->
       <div data-aos="fade-left" class="grid grid-cols-2 gap-4">
-        <!-- Cards with icons -->
         <div class="glass rounded-2xl p-6 text-center col-span-2 row-span-1" style="border:1px solid rgba(0,180,216,0.15)">
           <svg class="w-10 h-10 mx-auto text-electric mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-          <h4 class="font-display text-sm font-bold text-white tracking-wider">RISET & INOVASI</h4>
-          <p class="font-body text-xs text-slate-400 mt-2">Mendorong penelitian terapan dan pengembangan teknologi.</p>
+          <h4 class="font-display text-sm font-bold text-white tracking-wider">RISET &amp; INOVASI</h4>
+          <p class="font-body text-xs text-slate-400 mt-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </div>
         <div class="glass rounded-2xl p-6 text-center" style="border:1px solid rgba(244,162,40,0.15)">
           <svg class="w-8 h-8 mx-auto text-gold mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
           <h4 class="font-display text-xs font-bold text-white tracking-wider">KOMUNITAS</h4>
-          <p class="font-body text-xs text-slate-400 mt-2">350+ anggota solid.</p>
+          <p class="font-body text-xs text-slate-400 mt-2">Lorem ipsum dolor sit amet.</p>
         </div>
         <div class="glass rounded-2xl p-6 text-center" style="border:1px solid rgba(0,180,216,0.15)">
           <svg class="w-8 h-8 mx-auto text-electric mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <h4 class="font-display text-xs font-bold text-white tracking-wider">NASIONAL</h4>
-          <p class="font-body text-xs text-slate-400 mt-2">Jaringan lintas kampus.</p>
+          <p class="font-body text-xs text-slate-400 mt-2">Lorem ipsum dolor sit amet.</p>
         </div>
       </div>
     </div>
@@ -488,109 +559,111 @@
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- IPTEK -->
+
+      <!-- 1. Kaderisasi -->
       <div data-aos="fade-up" data-aos-delay="0" class="division-card glass rounded-2xl p-6 border border-white/08">
-        <div class="w-12 h-12 rounded-xl bg-electric/15 flex items-center justify-center mb-4">
-          <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-        </div>
-        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">IPTEK</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Ilmu Pengetahuan & Teknologi — mendorong riset, seminar teknis, dan olimpiade sains.</p>
-        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-electric"></span>
-          <span class="font-body text-xs text-electric">Aktif</span>
-        </div>
-      </div>
-
-      <!-- Humas -->
-      <div data-aos="fade-up" data-aos-delay="80" class="division-card glass rounded-2xl p-6 border border-white/08">
-        <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-4">
-          <svg class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-        </div>
-        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">HUMAS</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Hubungan Masyarakat — komunikasi, publikasi, dan kemitraan strategis dengan stakeholder.</p>
-        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-electric"></span>
-          <span class="font-body text-xs text-electric">Aktif</span>
-        </div>
-      </div>
-
-      <!-- Kaderisasi -->
-      <div data-aos="fade-up" data-aos-delay="160" class="division-card glass rounded-2xl p-6 border border-white/08">
         <div class="w-12 h-12 rounded-xl bg-electric/15 flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </div>
         <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">KADERISASI</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Pembinaan & pengembangan karakter anggota baru menuju kader himpunan yang tangguh.</p>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
         <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-electric"></span>
           <span class="font-body text-xs text-electric">Aktif</span>
         </div>
       </div>
 
-      <!-- Media Kreatif -->
-      <div data-aos="fade-up" data-aos-delay="240" class="division-card glass rounded-2xl p-6 border border-white/08">
-        <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-4">
-          <svg class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
-        </div>
-        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">MEDIA KREATIF</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Desain visual, konten digital, dan identitas brand himpunan yang modern dan profesional.</p>
-        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-electric"></span>
-          <span class="font-body text-xs text-electric">Aktif</span>
-        </div>
-      </div>
-
-      <!-- Dana & Usaha -->
-      <div data-aos="fade-up" data-aos-delay="0" class="division-card glass rounded-2xl p-6 border border-white/08">
-        <div class="w-12 h-12 rounded-xl bg-electric/15 flex items-center justify-center mb-4">
-          <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">DANA & USAHA</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Pengelolaan keuangan, sponsorship, dan wirausaha mahasiswa untuk kemandirian organisasi.</p>
-        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-electric"></span>
-          <span class="font-body text-xs text-electric">Aktif</span>
-        </div>
-      </div>
-
-      <!-- Pengabdian -->
+      <!-- 2. Minat Bakat -->
       <div data-aos="fade-up" data-aos-delay="80" class="division-card glass rounded-2xl p-6 border border-white/08">
+        <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">MINAT BAKAT</h3>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-electric"></span>
+          <span class="font-body text-xs text-electric">Aktif</span>
+        </div>
+      </div>
+
+      <!-- 3. IPTEK -->
+      <div data-aos="fade-up" data-aos-delay="160" class="division-card glass rounded-2xl p-6 border border-white/08">
+        <div class="w-12 h-12 rounded-xl bg-electric/15 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">IPTEK</h3>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-electric"></span>
+          <span class="font-body text-xs text-electric">Aktif</span>
+        </div>
+      </div>
+
+      <!-- 4. Pengabdian Masyarakat -->
+      <div data-aos="fade-up" data-aos-delay="240" class="division-card glass rounded-2xl p-6 border border-white/08">
         <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
         </div>
-        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">PENGABDIAN</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Program sosial kemasyarakatan dan bakti teknologi untuk komunitas di sekitar kampus.</p>
+        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">PENGABDIAN MASYARAKAT</h3>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
         <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-electric"></span>
           <span class="font-body text-xs text-electric">Aktif</span>
         </div>
       </div>
 
-      <!-- Olahraga & Seni -->
+      <!-- 5. Kominfo Internal -->
+      <div data-aos="fade-up" data-aos-delay="0" class="division-card glass rounded-2xl p-6 border border-white/08">
+        <div class="w-12 h-12 rounded-xl bg-electric/15 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+        </div>
+        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">KOMINFO INTERNAL</h3>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-electric"></span>
+          <span class="font-body text-xs text-electric">Aktif</span>
+        </div>
+      </div>
+
+      <!-- 6. Hubungan Luar -->
+      <div data-aos="fade-up" data-aos-delay="80" class="division-card glass rounded-2xl p-6 border border-white/08">
+        <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        </div>
+        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">HUBUNGAN LUAR</h3>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+        <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-electric"></span>
+          <span class="font-body text-xs text-electric">Aktif</span>
+        </div>
+      </div>
+
+      <!-- 7. Kajian Strategis -->
       <div data-aos="fade-up" data-aos-delay="160" class="division-card glass rounded-2xl p-6 border border-white/08">
         <div class="w-12 h-12 rounded-xl bg-electric/15 flex items-center justify-center mb-4">
-          <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         </div>
-        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">OLAHRAGA & SENI</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Kegiatan minat bakat, kompetisi olahraga, dan ekspresi seni sebagai penyeimbang akademik.</p>
+        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">KAJIAN STRATEGIS</h3>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
         <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-electric"></span>
           <span class="font-body text-xs text-electric">Aktif</span>
         </div>
       </div>
 
-      <!-- Akademik -->
+      <!-- 8. Biro Usaha -->
       <div data-aos="fade-up" data-aos-delay="240" class="division-card glass rounded-2xl p-6 border border-white/08">
         <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-4">
-          <svg class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+          <svg class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">AKADEMIK</h3>
-        <p class="font-body text-xs text-slate-400 leading-relaxed">Bimbingan belajar, tutoring, dan pengembangan kompetensi akademik mahasiswa elektro.</p>
+        <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">BIRO USAHA</h3>
+        <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
         <div class="mt-4 pt-4 border-t border-white/08 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-electric"></span>
           <span class="font-body text-xs text-electric">Aktif</span>
         </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -606,7 +679,7 @@
         <span>Program Kerja</span>
       </h2>
       <p class="font-body text-slate-400 mt-6 max-w-xl mx-auto text-sm leading-relaxed">
-        Serangkaian program kerja yang dirancang untuk memaksimalkan potensi anggota.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
       </p>
     </div>
 
@@ -621,7 +694,7 @@
         </div>
         <div class="p-5">
           <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">ELTECH EXPO</h3>
-          <p class="font-body text-xs text-slate-400 leading-relaxed">Pameran teknologi dan inovasi mahasiswa elektro yang mengundang industri, akademisi, dan masyarakat umum.</p>
+          <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           <div class="mt-4 flex items-center gap-2 text-electric">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span class="font-body text-xs">Semester Genap</span>
@@ -638,7 +711,7 @@
         </div>
         <div class="p-5">
           <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">VOLT COMPETITION</h3>
-          <p class="font-body text-xs text-slate-400 leading-relaxed">Kompetisi elektronika dan robotika tingkat nasional yang menguji kemampuan teknis dan kreativitas mahasiswa.</p>
+          <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           <div class="mt-4 flex items-center gap-2 text-gold">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span class="font-body text-xs">Semester Ganjil</span>
@@ -655,7 +728,7 @@
         </div>
         <div class="p-5">
           <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">TECHNO SEMINAR</h3>
-          <p class="font-body text-xs text-slate-400 leading-relaxed">Seminar teknologi menghadirkan praktisi industri dan pakar untuk berbagi wawasan dunia kerja terkini.</p>
+          <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           <div class="mt-4 flex items-center gap-2 text-electric">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span class="font-body text-xs">Tiap Semester</span>
@@ -672,7 +745,7 @@
         </div>
         <div class="p-5">
           <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">ELECTRAFUN</h3>
-          <p class="font-body text-xs text-slate-400 leading-relaxed">Acara kebersamaan, games, dan hiburan untuk mempererat solidaritas antar anggota himpunan.</p>
+          <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           <div class="mt-4 flex items-center gap-2 text-gold">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span class="font-body text-xs">Akhir Semester</span>
@@ -689,7 +762,7 @@
         </div>
         <div class="p-5">
           <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">BAKTI TEKNOLOGI</h3>
-          <p class="font-body text-xs text-slate-400 leading-relaxed">Instalasi dan perbaikan perangkat listrik gratis bagi masyarakat kurang mampu di sekitar kampus.</p>
+          <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           <div class="mt-4 flex items-center gap-2 text-electric">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span class="font-body text-xs">Semester Ganjil</span>
@@ -706,7 +779,7 @@
         </div>
         <div class="p-5">
           <h3 class="font-display text-sm font-bold text-white tracking-wider mb-2">STUDI EKSKURSI</h3>
-          <p class="font-body text-xs text-slate-400 leading-relaxed">Kunjungan industri ke perusahaan-perusahaan teknologi terkemuka untuk memperluas wawasan karir.</p>
+          <p class="font-body text-xs text-slate-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           <div class="mt-4 flex items-center gap-2 text-gold">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span class="font-body text-xs">Semester Genap</span>
@@ -725,7 +798,7 @@
     <div class="text-center mb-16" data-aos="fade-up">
       <p class="font-body text-xs text-electric tracking-[0.2em] uppercase mb-3">Hubungi Kami</p>
       <h2 class="section-title font-display text-3xl lg:text-4xl font-bold text-white">
-        <span>Kontak & Lokasi</span>
+        <span>Kontak &amp; Lokasi</span>
       </h2>
     </div>
 
@@ -766,18 +839,39 @@
         <div class="glass rounded-2xl p-6 border border-white/08">
           <h4 class="font-body font-semibold text-white text-sm mb-4">Media Sosial</h4>
           <div class="flex gap-3">
-            <a href="#" class="w-10 h-10 rounded-xl bg-electric/15 border border-electric/20 flex items-center justify-center hover:bg-electric/30 transition-colors" title="Instagram">
-              <svg class="w-5 h-5 text-electric" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@himtelunsika" target="_blank" rel="noopener noreferrer"
+               class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center hover:bg-red-500/25 transition-colors" title="YouTube HIMTEL">
+              <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
+              </svg>
             </a>
-            <a href="#" class="w-10 h-10 rounded-xl bg-electric/15 border border-electric/20 flex items-center justify-center hover:bg-electric/30 transition-colors" title="LinkedIn">
-              <svg class="w-5 h-5 text-electric" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/himtelunsika" target="_blank" rel="noopener noreferrer"
+               class="w-11 h-11 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center hover:bg-pink-500/25 transition-colors" title="Instagram HIMTEL">
+              <svg class="w-5 h-5 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
             </a>
-            <a href="#" class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/20 flex items-center justify-center hover:bg-gold/30 transition-colors" title="YouTube">
-              <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@himtelunsika" target="_blank" rel="noopener noreferrer"
+               class="w-11 h-11 rounded-xl bg-white/08 border border-white/15 flex items-center justify-center hover:bg-white/15 transition-colors" title="TikTok HIMTEL">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.53V6.77a4.85 4.85 0 01-1.01-.08z"/>
+              </svg>
             </a>
-            <a href="#" class="w-10 h-10 rounded-xl bg-electric/15 border border-electric/20 flex items-center justify-center hover:bg-electric/30 transition-colors" title="Twitter/X">
-              <svg class="w-4 h-4 text-electric" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/6285138781920" target="_blank" rel="noopener noreferrer"
+               class="w-11 h-11 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center hover:bg-green-500/25 transition-colors" title="WhatsApp HIMTEL">
+              <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
             </a>
+
           </div>
         </div>
       </div>
@@ -798,7 +892,7 @@
             <label class="font-body text-xs text-slate-400 block mb-1.5">Pesan</label>
             <textarea rows="4" placeholder="Tulis pesanmu di sini..." class="w-full bg-white/05 border border-white/10 rounded-lg px-4 py-3 text-sm text-white font-body placeholder-slate-500 focus:outline-none focus:border-electric/50 focus:ring-1 focus:ring-electric/30 transition-all resize-none"></textarea>
           </div>
-          <button class="btn-primary w-full justify-center">
+          <button id="send-btn" class="btn-primary w-full justify-center">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
             Kirim Pesan
           </button>
@@ -826,6 +920,26 @@
           Himpunan Teknik Elektro — Wadah pengembangan mahasiswa menuju insinyur masa depan yang inovatif dan berkarakter.
         </p>
         <p class="font-body text-xs text-electric/70 mt-4 italic">"Electrify the Future"</p>
+
+        <!-- Footer Sosmed Icons -->
+        <div class="flex gap-3 mt-5">
+          <a href="https://www.youtube.com/@himtelunsika" target="_blank" rel="noopener noreferrer"
+             class="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center hover:bg-red-500/25 transition-colors" title="YouTube">
+            <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/himtelunsika" target="_blank" rel="noopener noreferrer"
+             class="w-9 h-9 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center hover:bg-pink-500/25 transition-colors" title="Instagram">
+            <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@himtelunsika" target="_blank" rel="noopener noreferrer"
+             class="w-9 h-9 rounded-lg bg-white/08 border border-white/15 flex items-center justify-center hover:bg-white/15 transition-colors" title="TikTok">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.53V6.77a4.85 4.85 0 01-1.01-.08z"/></svg>
+          </a>
+          <a href="https://wa.me/6285138781920" target="_blank" rel="noopener noreferrer"
+             class="w-9 h-9 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center hover:bg-green-500/25 transition-colors" title="WhatsApp">
+            <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
       </div>
 
       <!-- Quick Links -->
@@ -859,7 +973,7 @@
     <!-- Divider & copyright -->
     <div class="border-t border-white/08 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p class="font-body text-xs text-slate-500">
-        © 2025 HIMTEL — Himpunan Teknik Elektro. All rights reserved.
+        &copy; 2025 HIMTEL — Himpunan Teknik Elektro. All rights reserved.
       </p>
       <p class="font-body text-xs text-slate-600">
         Built with <span class="text-electric">⚡</span> by HIMTEL Dev Team
@@ -873,25 +987,16 @@
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
   // AOS Init
-  AOS.init({
-    duration: 700,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 60,
-  });
+  AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
 
   // Navbar scroll effect
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 60) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
   });
 
   // Mobile hamburger
-  const menuBtn = document.getElementById('menu-btn');
+  const menuBtn  = document.getElementById('menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const bar1 = document.getElementById('bar1');
   const bar2 = document.getElementById('bar2');
@@ -901,48 +1006,57 @@
   menuBtn.addEventListener('click', () => {
     menuOpen = !menuOpen;
     if (menuOpen) {
-      mobileMenu.style.maxHeight = '400px';
-      mobileMenu.style.opacity = '1';
+      mobileMenu.style.maxHeight = '520px';
+      mobileMenu.style.opacity  = '1';
       bar1.style.transform = 'translateY(8px) rotate(45deg)';
-      bar2.style.opacity = '0';
+      bar2.style.opacity   = '0';
       bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
     } else {
       mobileMenu.style.maxHeight = '0';
-      mobileMenu.style.opacity = '0';
+      mobileMenu.style.opacity   = '0';
       bar1.style.transform = '';
-      bar2.style.opacity = '1';
+      bar2.style.opacity   = '1';
       bar3.style.transform = '';
     }
   });
 
-  // Close mobile menu on link click
+  // Close mobile menu on nav link click (but not the event toggle)
   document.querySelectorAll('#mobile-menu a').forEach(link => {
     link.addEventListener('click', () => {
-      menuOpen = false;
-      mobileMenu.style.maxHeight = '0';
-      mobileMenu.style.opacity = '0';
-      bar1.style.transform = '';
-      bar2.style.opacity = '1';
-      bar3.style.transform = '';
+      if (link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
+        menuOpen = false;
+        mobileMenu.style.maxHeight = '0';
+        mobileMenu.style.opacity   = '0';
+        bar1.style.transform = '';
+        bar2.style.opacity   = '1';
+        bar3.style.transform = '';
+      }
     });
   });
 
-  // Smooth active nav highlight on scroll
+  // Mobile Event accordion
+  function toggleMobileEvent() {
+    const list     = document.getElementById('mobile-event-list');
+    const chevron  = document.getElementById('mobile-chevron');
+    const isOpen   = list.classList.contains('open');
+    list.classList.toggle('open', !isOpen);
+    chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+  }
+
+  // Active nav highlight on scroll
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   window.addEventListener('scroll', () => {
     let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.id;
-    });
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
     navLinks.forEach(l => {
       l.style.color = l.getAttribute('href') === '#' + current ? '#00b4d8' : '';
     });
   });
 
   // Contact form submit (demo)
-  document.querySelector('button.btn-primary.w-full').addEventListener('click', () => {
-    const btn = document.querySelector('button.btn-primary.w-full');
+  document.getElementById('send-btn').addEventListener('click', () => {
+    const btn = document.getElementById('send-btn');
     btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg> Mengirim...`;
     setTimeout(() => {
       btn.innerHTML = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Pesan Terkirim!`;
